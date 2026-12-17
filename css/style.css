@@ -1,0 +1,223 @@
+/* ==========================================================
+   Rahat | Disaster Relief Management System
+   Our own CSS. Bootstrap does most of the work; this file adds
+   our colours, font and a few small extras.
+   It is linked on every page, after Bootstrap.
+   ========================================================== */
+
+
+/* ---------- 1. Colour scheme and font ---------- */
+
+/* Colours are saved once here and used below as var(--name) */
+:root {
+  --navy: #12355b;
+  --navy-deep: #0a1f38;
+  --amber: #e8a317;
+  --amber-dark: #c98d0c;
+  --teal: #1f7a8c;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;   /* the Google Font linked in every page */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+
+/* ---------- 2. Menu (navbar) and footer ---------- */
+
+.navbar-rahat {
+  background-color: var(--navy-deep);
+  border-bottom: 3px solid var(--amber);
+}
+
+.navbar-brand span {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* The link of the page you are on */
+.navbar-rahat .nav-link.active {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.footer-rahat {
+  background-color: var(--navy-deep);
+  color: #c9d6e6;
+}
+
+.footer-rahat a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-rahat a:hover {
+  color: var(--amber);          /* hover effect */
+  text-decoration: underline;
+}
+
+
+/* ---------- 3. Buttons ---------- */
+
+/* Our amber button (used for the main action on each page) */
+.btn-amber {
+  background-color: var(--amber);
+  border: 2px solid var(--amber);
+  color: var(--navy-deep);
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.3s;   /* smooth change on hover */
+}
+
+.btn-amber:hover {
+  background-color: var(--amber-dark);
+  border-color: var(--amber-dark);
+  color: var(--navy-deep);
+  transform: translateY(-2px);
+}
+
+/* Round "back to top" button, bottom right. js/script.js shows and hides it. */
+#backToTop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: none;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+}
+
+#backToTop.show-top {
+  display: block;
+}
+
+
+/* ---------- 4. Home page: slider and banners ---------- */
+
+.hero-img {
+  height: 520px;
+  object-fit: cover;      /* crops the photo instead of stretching it */
+}
+
+/* Dark box behind the slider text so it is easy to read */
+.hero-caption {
+  background-color: rgba(10, 31, 56, 0.7);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Blue banner at the top of the other pages */
+.page-banner {
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+}
+
+/* Blue band with the call to action */
+.cta-band {
+  background-color: var(--navy);
+}
+
+/* Animation: the slider text fades in and moves up */
+.fade-in {
+  animation: fadeUp 1.2s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ---------- 5. Cards ---------- */
+
+/* Cards lift up a little when the mouse is over them */
+.card-hover {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(18, 53, 91, 0.2);
+}
+
+.service-img {
+  height: 190px;
+  object-fit: cover;
+}
+
+/* Square coloured box that holds an icon */
+.icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Round circle with initials (team) */
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- 6. Forms, map and portal output ---------- */
+
+/* The border of the Google Map frame */
+.map-frame {
+  border: 0;
+}
+
+/* Dark box that shows the score formula */
+.output {
+  background-color: var(--navy-deep);
+  color: #dbe6f3;
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+  min-height: 60px;
+}
+
+
+/* ---------- 7. Phones and small screens ---------- */
+
+@media (max-width: 576px) {
+  .hero-img {
+    height: 460px;
+  }
+
+  .hero-caption {
+    padding: 0.8rem;
+  }
+
+  .hero-caption h1,
+  .hero-caption .display-6 {
+    font-size: 1.4rem;
+  }
+
+  .hero-caption p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+}

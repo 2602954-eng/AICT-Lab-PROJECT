@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rahat is a disaster relief organisation in Pakistan: request relief, volunteer or donate.">
+  <title>Home | Rahat Disaster Relief Management</title>
+
+  <!-- Bootstrap 5 CSS and Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Our own CSS (last, so it can change Bootstrap) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Top menu: the same on every page -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-rahat sticky-top" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="images/logo.svg" alt="Rahat logo" width="34" height="34">
+          <span>Rahat</span>
+        </a>
+        <!-- Hamburger button (shows on phones) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Open the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="request.html">Request Relief</a></li>
+          </ul>
+          <button class="btn btn-sm btn-outline-light ms-lg-3 mt-2 mt-lg-0" id="themeToggle" type="button">
+            <i class="bi bi-moon-stars"></i> Dark mode
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Picture slider (Bootstrap carousel) -->
+    <section id="heroCarousel" class="carousel slide" data-bs-ride="carousel" aria-label="Disaster relief photos">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+
+        <article class="carousel-item active">
+          <img src="images/flood-rescue.jpg" class="d-block w-100 hero-img" alt="People crossing floodwater while holding a rope">
+          <div class="carousel-caption hero-caption fade-in">
+            <h1 class="display-6 fw-bold">Relief that reaches the right people first</h1>
+            <p>Rahat records requests from affected areas, ranks them by urgency and shares out supplies fairly.</p>
+            <a class="btn btn-amber" href="request.html">Request relief</a>
+            <a class="btn btn-outline-light" href="contact.html">Volunteer or donate</a>
+          </div>
+        </article>
+
+        <article class="carousel-item">
+          <img src="images/flooded-village.jpg" class="d-block w-100 hero-img" alt="Two men wading through floodwater towards a flooded village">
+          <div class="carousel-caption hero-caption">
+            <p class="display-6 fw-bold">Every village counts</p>
+            <p>One scoring rule decides the order of help, so no area is forgotten.</p>
+            <a class="btn btn-amber" href="services.html">Our services</a>
+          </div>
+        </article>
+
+        <article class="carousel-item">
+          <img src="images/relief-camp.jpg" class="d-block w-100 hero-img" alt="Families outside white relief tents in a camp">
+          <div class="carousel-caption hero-caption">
+            <p class="display-6 fw-bold">Food, water, medicine and shelter</p>
+            <p>We track what was asked for and what was delivered.</p>
+            <a class="btn btn-amber" href="about.html">About Rahat</a>
+          </div>
+        </article>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </section>
+
+    <!-- Welcome message (js/script.js writes the greeting) -->
+    <section class="container mt-4">
+      <div id="greeting" class="alert alert-info mb-0" role="alert"></div>
+    </section>
+
+    <!-- What we do: three cards -->
+    <section class="container py-5">
+      <h2 class="text-center fw-bold mb-2">What Rahat does</h2>
+      <p class="text-center text-body-secondary mb-5">From the first call for help to the final report.</p>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="card h-100 card-hover text-center p-3">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-clipboard-check"></i></div>
+            <h3 class="h5">Request intake</h3>
+            <p class="mb-0">Every affected area is recorded with its severity, the people affected and what it needs.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100 card-hover text-center p-3">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-speedometer2"></i></div>
+            <h3 class="h5">Priority ranking</h3>
+            <p class="mb-0">A clear score puts the most urgent areas at the top of the list.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100 card-hover text-center p-3">
+            <div class="icon-box mx-auto mb-3"><i class="bi bi-truck"></i></div>
+            <h3 class="h5">Fair allocation</h3>
+            <p class="mb-0">Limited stock is shared out in priority order, and nothing is counted twice.</p>
+          </article>
+        </div>
+      </div>
+      <p class="text-center mt-4"><a class="btn btn-dark" href="services.html">See all services</a></p>
+    </section>
+
+    <!-- How it works: numbered list -->
+    <section class="bg-body-tertiary py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h2 class="fw-bold">Four steps, the same every time</h2>
+            <ol class="list-group list-group-numbered mt-3">
+              <li class="list-group-item"><strong>Receive:</strong> a community or field team sends a request.</li>
+              <li class="list-group-item"><strong>Rank:</strong> the priority score sorts all requests, highest first.</li>
+              <li class="list-group-item"><strong>Allocate:</strong> supplies are shared out from the stock we have.</li>
+              <li class="list-group-item"><strong>Report:</strong> a report shows who received what and what is still missing.</li>
+            </ol>
+          </div>
+          <div class="col-lg-6">
+            <div class="card p-4">
+              <h3 class="h5">The priority score</h3>
+              <p>Severity matters most. Population adds weight, but it is capped so one big town cannot hide a small
+                 village in critical need.</p>
+              <pre class="output mb-3"><code>score = severity * 20 + min(people, 10000) / 100</code></pre>
+              <p class="mb-0 small text-body-secondary">Highest possible score: 200.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key facts -->
+    <section class="container py-5">
+      <h2 class="text-center fw-bold mb-4">Why order matters</h2>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <p class="display-6 fw-bold text-primary-emphasis mb-0">33 million</p>
+          <p class="small mb-0">people affected by the 2022 floods in Pakistan</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="display-6 fw-bold text-primary-emphasis mb-0">1,600+</p>
+          <p class="small mb-0">lives lost by late September 2022</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="display-6 fw-bold text-primary-emphasis mb-0">86,000+</p>
+          <p class="small mb-0">people killed in the 2005 Kashmir earthquake</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="display-6 fw-bold text-primary-emphasis mb-0">4</p>
+          <p class="small mb-0">essentials we manage: food, water, medicine, shelter</p>
+        </div>
+      </div>
+      <p class="small text-body-secondary text-center mt-4 mb-0">
+        Sources: Government of Pakistan and UN OCHA reports on the 2022 floods, and figures for the 2005 earthquake, via
+        <a href="https://reliefweb.int/disaster/fl-2022-000254-pak" target="_blank" rel="noopener">ReliefWeb (2022 floods)</a> and
+        <a href="https://reliefweb.int/disaster/EQ-2005-000174-PAK" target="_blank" rel="noopener">ReliefWeb (2005 earthquake)</a>.
+      </p>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta-band text-white py-5">
+      <div class="container text-center">
+        <h2 class="fw-bold">Need help, or want to help?</h2>
+        <p>Communities can send a request in a minute. Volunteers and donors can write to us.</p>
+        <a class="btn btn-amber btn-lg me-2" href="request.html">Request relief</a>
+        <a class="btn btn-outline-light btn-lg" href="contact.html">Volunteer or donate</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="footer-rahat mt-5 pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2 class="h5">Rahat</h2>
+          <p>Disaster relief management for Pakistan. We record requests from affected areas, rank them by urgency
+             and share out food, water, medicine and shelter fairly.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="h5">Pages</h2>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="request.html">Request Relief</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2 class="h5">Contact</h2>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt"></i> F-8 Markaz, Islamabad</li>
+            <li><i class="bi bi-telephone"></i> +92 51 1234567</li>
+            <li><i class="bi bi-envelope"></i> info@rahat.example</li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="small mb-0">&copy; <span class="year"></span> Rahat. Designed and developed by Sufyan Rashad Khokhar,
+         Rameez Yaseen, Shahzadi Wafa and Haleema Zafar, Air University Islamabad.
+         Rahat is a concept project; all sample data is fictional.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button (js/script.js shows it after scrolling) -->
+  <button id="backToTop" class="btn btn-amber" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Bootstrap 5 JavaScript bundle, then our own files -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
